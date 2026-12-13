@@ -4,6 +4,13 @@ An anime night-sky GRUB theme for a **Fedora + Windows 11** dual boot: moonlit s
 
 Built and tested on Fedora 45 (GRUB 2.12, BLS entries, Btrfs, UEFI) on an Acer One Z14-55N. **Only tested on that one machine.**
 
+## Preview
+
+Photos of the real menu (colours enhanced, not AI-edited). The background changes on every shuffle.
+
+![Starlight GRUB, night village](docs/menu-night-village.jpg)
+![Starlight GRUB, moon and pagoda](docs/menu-moon-pagoda.jpg)
+
 ## Features
 - Full-screen background and translucent panel with a cyan selection highlight
 - Windows 11 listed first and booted by default after 5 seconds
