@@ -92,6 +92,6 @@ Restore your backed-up `/etc/default/grub` and `grub.cfg`, remove `/etc/grub.d/0
 ## Notes
 - Fedora and Windows logos are trademarks of their owners and are **not included**; generate the icons as shown above.
 - Backgrounds are not included. Use images you have the rights to.
-
+- Design built by Claude 
 ## License
 MIT, see `LICENSE`.
