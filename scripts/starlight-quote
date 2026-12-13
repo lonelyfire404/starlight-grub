@@ -1,0 +1,45 @@
+#!/usr/bin/python3
+import os, random, re, sys, textwrap
+THEME = "/boot/grub2/themes/starlight/theme.txt"
+QUOTES = "/etc/starlight-grub/quotes.txt"
+STATE = "/var/lib/starlight-grub/last"
+
+def clean(s):
+    s = s.strip().replace('"', "'")
+    return s.encode("ascii", "ignore").decode()[:96]
+
+with open(QUOTES, encoding="utf-8", errors="ignore") as f:
+    quotes = [clean(l) for l in f if l.strip() and not l.startswith("#")]
+quotes = [q for q in quotes if q]
+if not quotes:
+    sys.exit("no quotes found")
+
+try:
+    last = open(STATE).read().strip()
+except OSError:
+    last = ""
+pick = random.choice([q for q in quotes if q != last] or quotes)
+lines = textwrap.wrap(pick, 48)[:2]
+lines += [""] * (2 - len(lines))
+
+with open(THEME, encoding="utf-8") as f:
+    text = f.read()
+
+def put(text, ident, value):
+    pat = re.compile(r'(id = "' + ident + r'"\n(?:[^\n]*\n)*?[ \t]*text = ")[^"\n]*(")')
+    new, n = pat.subn(lambda m: m.group(1) + value + m.group(2), text, count=1)
+    if n != 1:
+        sys.exit("label " + ident + " not found in theme.txt; nothing changed")
+    return new
+
+text = put(put(text, "quote1", lines[0]), "quote2", lines[1])
+
+tmp = THEME + ".tmp"
+with open(tmp, "w", encoding="utf-8") as f:
+    f.write(text); f.flush(); os.fsync(f.fileno())
+os.chmod(tmp, 0o644)
+os.replace(tmp, THEME)
+os.makedirs(os.path.dirname(STATE), exist_ok=True)
+with open(STATE, "w") as f:
+    f.write(pick)
+print("Starlight quote:", pick)

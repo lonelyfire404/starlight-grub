@@ -1,0 +1,10 @@
+[Unit]
+Description=Pick a new Starlight GRUB quote
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/starlight-quote
+
+[Install]
+WantedBy=multi-user.target

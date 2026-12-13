@@ -1,0 +1,42 @@
+# One quote per line. ASCII only, no double quotes, under ~70 characters.
+The moon waits for no one, and still it arrives.
+Petals fall softly. Let your plans do the same.
+Even the longest night is only a pause before dawn.
+Rest now. The mountains will still be here tomorrow.
+Small sparks make the whole sky.
+Quiet lakes still hold the whole moon.
+Dream a little longer, then build it.
+Snow covers everything, then melts into something new.
+Not every path is lit. Walk anyway.
+Stars do not hurry, and they still shine.
+Bloom where the wind drops you.
+Even broken hearts glow in the dark.
+Cold hands, warm lanterns, steady heart.
+Tonight is quiet. Tomorrow is yours.
+Be the lantern, not the storm.
+Learn slowly, grow like a cherry tree.
+One more commit, one more star.
+Every circuit begins with one connection.
+Resistance is only a reason to find a better path.
+Current flows toward calm. So can you.
+Every shooting star is something that dared to fall.
+Debug the night, ship the morning.
+A calm mind is the best bootloader.
+Be patient. Even sakura wait all winter.
+Some things don't break loudly; they just remain broken beneath a sky that keeps shining.
+Some nights are heavy, but the moon carries them anyway.
+Not every ending is loud; some just fade like petals on water.
+The lake remembers every star, even the ones that fell.
+Plan A: study. Plan B: one more GRUB tweak.
+This boot menu took longer to design than the assignment.
+Ohm my god, it booted.
+Capacitors store charge. Students store deadlines.
+Have you tried turning your sleep schedule off and on again?
+Short circuit? No. Short on sleep? Absolutely.
+Your snow golem believes in you. Its heart is a bit broken, but it believes.
+Sakura bloom for a week. Assignments bloom forever.
+Windows is napping. Fedora is stretching. You are up late again.
+Current is flowing. Motivation is still buffering.
+Not all heroes wear capes. Some just fix the bootloader.
+sudo make me a sandwich, then boot Fedora.
+It works on my machine. Today it even works on both.

@@ -1,0 +1,106 @@
+# Starlight GRUB - anime night sky theme
+title-text: ""
+desktop-image: "background.png"
+desktop-color: "#0a0a2a"
+terminal-font: "Unifont Regular 16"
+terminal-left: "0"
+terminal-top: "0"
+terminal-width: "100%"
+terminal-height: "100%"
+terminal-border: "0"
+terminal-box: "terminal_box_*.png"
+
++ label {
+  left = 0
+  top = 5%
+  width = 100%
+  align = "center"
+  text = "S T A R L I G H T    G R U B"
+  font = "Noto Sans Regular 30"
+  color = "#f1e9ff"
+}
+
++ label {
+  left = 0
+  top = 12%
+  width = 100%
+  align = "center"
+  text = "- choose your night -"
+  font = "Noto Sans Regular 22"
+  color = "#f5c6ff"
+}
+
++ boot_menu {
+  left = 25%
+  top = 17%
+  width = 50%
+  height = 424
+  item_font = "Noto Sans Regular 26"
+  selected_item_font = "Noto Sans Bold 26"
+  item_color = "#c9d4ff"
+  selected_item_color = "#ffffff"
+  icon_width = 56
+  icon_height = 56
+  item_icon_space = 24
+  item_height = 56
+  item_padding = 8
+  item_spacing = 36
+  menu_pixmap_style = "menu_*.png"
+  selected_item_pixmap_style = "select_*.png"
+  scrollbar = false
+}
+
++ label {
+  id = "quote1"
+  left = 25%
+  top = 17%+232
+  width = 50%
+  align = "center"
+  font = "Noto Sans Regular 22"
+  color = "#f3d9ff"
+  text = "Stars do not hurry, and they still shine."
+}
+
++ label {
+  id = "quote2"
+  left = 25%
+  top = 17%+264
+  width = 50%
+  align = "center"
+  font = "Noto Sans Regular 22"
+  color = "#f3d9ff"
+  text = ""
+}
+
++ label {
+  id = "__timeout__"
+  left = 25%
+  top = 17%+306
+  width = 50%
+  align = "center"
+  text = "Booting in %d seconds..."
+  font = "Noto Sans Regular 22"
+  color = "#7ff3ff"
+}
+
++ progress_bar {
+  id = "__timeout__"
+  left = 33%
+  top = 17%+340
+  width = 34%
+  height = 6
+  show_text = false
+  bg_color = "#14183f"
+  fg_color = "#00e5ff"
+  border_color = "#7f9bff"
+}
+
++ label {
+  left = 25%
+  top = 17%+380
+  width = 50%
+  align = "center"
+  text = "Up/Down: Select     Enter: Boot     e: Edit     c: Command line"
+  font = "Noto Sans Regular 16"
+  color = "#aab8ff"
+}

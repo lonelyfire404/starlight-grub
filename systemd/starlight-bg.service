@@ -1,0 +1,13 @@
+[Unit]
+Description=Shuffle Starlight GRUB background
+After=local-fs.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=-/usr/local/sbin/starlight-bg
+ExecStop=-/usr/local/sbin/starlight-bg
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,44 @@
+#!/usr/bin/python3
+import os, random, subprocess, sys
+
+SRC = "/home/YOUR_USER/Pictures/grub"
+DST = "/boot/grub2/themes/starlight/background.png"
+STATE = "/var/lib/starlight-grub/last-bg"
+EXT = (".png", ".jpg", ".jpeg", ".webp")
+
+try:
+    files = sorted(os.path.join(SRC, f) for f in os.listdir(SRC)
+                   if f.lower().endswith(EXT) and os.path.isfile(os.path.join(SRC, f)))
+except OSError:
+    sys.exit("folder not readable; keeping the current background")
+if not files:
+    sys.exit("no images found; keeping the current background")
+
+try:
+    last = open(STATE).read().strip()
+except OSError:
+    last = ""
+random.shuffle(files)
+choices = [f for f in files if f != last] + [f for f in files if f == last]
+
+tmp = DST + ".tmp"
+for pick in choices:
+    cmd = ["magick", pick + "[0]", "-auto-orient", "-resize", "1920x1080^",
+           "-gravity", "center", "-extent", "1920x1080", "-strip",
+           "-colorspace", "sRGB", "-define", "png:compression-level=9",
+           "PNG24:" + tmp]
+    try:
+        r = subprocess.run(cmd, capture_output=True, timeout=60)
+    except Exception:
+        continue
+    if r.returncode == 0 and os.path.exists(tmp) and 100000 < os.path.getsize(tmp) < 6000000:
+        os.chmod(tmp, 0o644)
+        os.replace(tmp, DST)
+        os.makedirs(os.path.dirname(STATE), exist_ok=True)
+        with open(STATE, "w") as f:
+            f.write(pick)
+        print("Starlight background:", os.path.basename(pick))
+        sys.exit(0)
+    if os.path.exists(tmp):
+        os.remove(tmp)
+sys.exit("no usable image (check size/format); keeping the current background")

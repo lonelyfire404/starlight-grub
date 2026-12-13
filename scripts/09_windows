@@ -1,0 +1,9 @@
+#!/bin/sh
+exec tail -n +3 $0
+menuentry 'Windows 11' --class windows --class os {
+    insmod part_gpt
+    insmod fat
+    insmod chain
+    search --no-floppy --fs-uuid --set=root YOUR-EFI-UUID
+    chainloader /EFI/Microsoft/Boot/bootmgfw.efi
+}
